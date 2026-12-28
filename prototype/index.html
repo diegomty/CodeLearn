@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0e1116">
+  <title>CodeLearn</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="top">
+    <div class="top-inner">
+      <div class="brand"><span class="brand-mark">&gt;_</span> CodeLearn</div>
+      <nav class="tabs" aria-label="Secciones">
+        <button class="tab active" data-view="library">Biblioteca</button>
+        <button class="tab" data-view="practice">Practicar</button>
+      </nav>
+      <details class="menu">
+        <summary aria-label="Más opciones">⋯</summary>
+        <div class="menu-pop">
+          <button id="btn-export">Exportar copia (JSON)</button>
+          <button id="btn-import">Importar copia</button>
+          <input type="file" id="file-import" accept="application/json,.json" hidden>
+        </div>
+      </details>
+    </div>
+  </header>
+
+  <main id="library" class="view">
+    <div class="toolbar">
+      <input id="search" type="search" placeholder="Buscar por nombre, comando, etiqueta…" autocomplete="off" aria-label="Buscar">
+      <select id="f-shell" aria-label="Filtrar por terminal"></select>
+      <button id="f-fav" class="btn ghost" aria-pressed="false">★ Favoritos</button>
+      <button id="btn-new" class="btn primary">+ Nuevo comando</button>
+    </div>
+    <div id="chips" class="chips" aria-label="Categorías"></div>
+    <div id="list" class="list"></div>
+  </main>
+
+  <main id="practice" class="view" hidden></main>
+
+  <button id="fab" class="fab" aria-label="Nuevo comando">+</button>
+
+  <dialog id="editor">
+    <form id="editor-form" method="dialog">
+      <h2 id="editor-title">Nuevo comando</h2>
+
+      <label>Nombre
+        <input name="title" required maxlength="120" placeholder="Ej: Escanear puertos de un host">
+      </label>
+
+      <label>Comando
+        <textarea name="command" required rows="2" class="mono" spellcheck="false" autocapitalize="off" autocomplete="off" placeholder="nmap -sV -p- {{ip}}"></textarea>
+        <small>Escribe <code>{{nombre}}</code> en las partes que cambian cada vez (IP, archivo, usuario…).</small>
+      </label>
+
+      <label>¿Para qué sirve?
+        <textarea name="description" rows="2" placeholder="Explícalo con tus palabras: qué hace y cuándo lo usarías"></textarea>
+      </label>
+
+      <div class="grid2">
+        <label>Categoría
+          <input name="category" list="cat-list" placeholder="Redes, Archivos, Git…">
+          <datalist id="cat-list"></datalist>
+        </label>
+        <label>Terminal / lenguaje
+          <select name="shell"></select>
+        </label>
+      </div>
+
+      <label>Etiquetas
+        <input name="tags" placeholder="separadas por comas: nmap, puertos">
+      </label>
+
+      <fieldset class="parts">
+        <legend>Desglose: qué significa cada parte</legend>
+        <div id="parts-rows"></div>
+        <div class="row">
+          <button type="button" class="btn ghost small" id="parts-gen">Generar desde el comando</button>
+          <button type="button" class="btn ghost small" id="parts-add">+ Añadir fila</button>
+        </div>
+      </fieldset>
+
+      <label>Notas
+        <textarea name="notes" rows="2" placeholder="Advertencias, salida esperada, errores típicos…"></textarea>
+      </label>
+
+      <div class="row end">
+        <button type="button" class="btn ghost" id="editor-cancel">Cancelar</button>
+        <button type="submit" class="btn primary">Guardar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
